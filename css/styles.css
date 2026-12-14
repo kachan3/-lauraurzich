@@ -471,6 +471,18 @@ section {
 /* ============================================
    Companies Section
    ============================================ */
+#companias {
+  background: var(--color-primary);
+}
+
+#companias .section-title {
+  color: white;
+}
+
+#companias .container {
+  max-width: 960px;
+}
+
 .company-logo-card {
   background: #fff;
   border-radius: var(--border-radius);
@@ -479,7 +491,7 @@ section {
   box-shadow: var(--shadow-sm);
   border: 1px solid rgba(0,0,0,0.08);
   transition: transform var(--transition-base), box-shadow var(--transition-base);
-  aspect-ratio: 16 / 9;
+  aspect-ratio: 278 / 116;
   width: 100%;
   display: block;
   position: relative;
@@ -490,17 +502,21 @@ section {
   box-shadow: var(--shadow-md);
 }
 
-.company-logo-card img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-  transition: transform 0.4s ease;
+/* Cada tarjeta muestra una ventana de 278 × 116 sobre la foto de 977 × 343. */
+.company-logo-card img[src$="companias.jpg"] {
+  position: absolute;
+  max-width: none;
+  width: calc(100% * 977 / 278);
+  height: auto;
+  left: calc(-100% * var(--x) / 278);
+  top: calc(-100% * var(--y) / 116);
 }
 
-.company-logo-card:hover img {
-  transform: scale(1.04);
-}
+.logo-mapfre { --x: 29; --y: 30; }
+.logo-allianz { --x: 345; --y: 29; }
+.logo-san-cristobal { --x: 660; --y: 33; }
+.logo-mercantil-andina { --x: 203; --y: 189; }
+.logo-andina-art { --x: 536; --y: 189; }
 
 /* ============================================
    Services / Insurance Section
